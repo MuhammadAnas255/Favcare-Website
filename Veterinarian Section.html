@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veterinarian Dashboard - FurEver Care</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8a2be2;
+            --secondary: #ff6b6b;
+            --accent: #4ecdc4;
+            --dark: #121212;
+            --dark-light: #1e1e1e;
+            --text: #f5f5f5;
+            --text-secondary: #b0b0b0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, rgba(18, 18, 18, 0.95), rgba(30, 30, 30, 0.9));
+            padding: 1.2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo svg {
+            height: 40px;
+            width: auto;
+        }
+        
+        .tagline {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: -5px;
+            font-style: italic;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+        
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+            overflow: hidden;
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+        
+        nav a:hover::before {
+            left: 100%;
+            opacity: 1;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: fit-content;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transform: translateX(-50%) scaleX(0);
+            transform-origin: center;
+            transition: transform 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+        
+        nav a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(138, 43, 226, 0.7), 0 0 20px rgba(138, 43, 226, 0.5);
+        }
+        
+        nav a .nav-item-wrapper {
+            position: relative;
+            z-index: 1;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover .nav-item-wrapper {
+            background: rgba(138, 43, 226, 0.1);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.2);
+        }
+        
+        nav a i {
+            margin-right: 8px;
+            transition: all 0.3s ease;
+            transform: translateY(0);
+            display: inline-block;
+            font-size: 1rem;
+        }
+        
+        nav a:hover i {
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Vet Dashboard Section */
+        .vet-dashboard-section {
+            padding: 10rem 0 5rem;
+            background-color: var(--dark);
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.2), rgba(255, 107, 107, 0.2));
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .welcome-info h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .welcome-info p {
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+        
+        .vet-stats {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .stat-card {
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            min-width: 120px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .dashboard-card {
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.2);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-header h3 {
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card-header h3 i {
+            color: var(--accent);
+        }
+        
+        .card-action {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .card-action:hover {
+            gap: 0.3rem;
+        }
+        
+        .appointment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .appointment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .appointment-item:hover {
+            background-color: rgba(138, 43, 226, 0.1);
+        }
+        
+        .appointment-info h4 {
+            margin-bottom: 0.2rem;
+        }
+        
+        .appointment-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .appointment-time {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .appointment-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-confirmed {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+        }
+        
+        .status-pending {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+        
+        .status-completed {
+            background-color: rgba(33, 150, 243, 0.2);
+            color: #2196f3;
+        }
+        
+        .medical-records {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .record-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .record-item:hover {
+            background-color: rgba(138, 43, 226, 0.1);
+        }
+        
+        .record-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .record-info h4 {
+            margin-bottom: 0.2rem;
+        }
+        
+        .record-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .record-date {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .view-button {
+            padding: 0.5rem 1rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .view-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        .profile-section {
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 3rem;
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+        
+        .profile-info h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-info p {
+            color: var(--text-secondary);
+            margin-bottom: 0.3rem;
+        }
+        
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .detail-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .detail-group label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .detail-group input,
+        .detail-group select,
+        .detail-group textarea {
+            padding: 0.8rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .detail-group input:focus,
+        .detail-group select:focus,
+        .detail-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.2);
+        }
+        
+        .detail-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .update-profile-button {
+            grid-column: 1 / -1;
+            padding: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            justify-self: center;
+            width: 200px;
+        }
+        
+        .update-profile-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .action-button {
+            flex: 1;
+            padding: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-width: 150px;
+        }
+        
+        .action-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-light);
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-description {
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-icons a {
+            color: var(--text);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            width: 80%;
+            margin: 0 auto;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            
+            .logo {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .logo svg {
+                height: 35px;
+            }
+            
+            .tagline {
+                font-size: 0.7rem;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(18, 18, 18, 0.98);
+                backdrop-filter: blur(10px);
+                padding: 1rem 0;
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+                z-index: 999;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            }
+            
+            nav.active {
+                transform: translateY(0);
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .vet-dashboard-section {
+                padding: 8rem 0 4rem;
+            }
+            
+            .welcome-info h1 {
+                font-size: 1.8rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .social-icons {
+                gap: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                width: 95%;
+            }
+            
+            .logo svg {
+                height: 30px;
+            }
+            
+            .tagline {
+                font-size: 0.65rem;
+            }
+            
+            .welcome-info h1 {
+                font-size: 1.6rem;
+            }
+            
+            .vet-stats {
+                justify-content: center;
+            }
+            
+            .stat-card {
+                min-width: 100px;
+            }
+            
+            .footer-logo {
+                font-size: 1.6rem;
+            }
+            
+            .footer-description {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <svg viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#8a2be2" />
+                            <stop offset="100%" style="stop-color:#ff6b6b" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Paw print icon -->
+                    <g transform="translate(10, 10)">
+                        <!-- Main pad -->
+                        <ellipse cx="20" cy="25" rx="12" ry="9" fill="url(#logoGradient)" />
+                        <!-- Toe pads -->
+                        <circle cx="10" cy="10" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="20" cy="8" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="30" cy="10" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="15" cy="20" r="4.5" fill="url(#logoGradient)" />
+                    </g>
+                    <!-- Text -->
+                    <text x="50" y="37" font-family="Montserrat, sans-serif" font-weight="700" font-size="22" fill="url(#logoGradient)">FurEver Care</text>
+                </svg>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html"><div class="nav-item-wrapper"><i class="fas fa-home"></i> Home</div></a></li>
+                    <li><a href="#"><div class="nav-item-wrapper"><i class="fas fa-info-circle"></i> About Us</div></a></li>
+                    <li><a href="#"><div class="nav-item-wrapper"><i class="fas fa-paw"></i> Services</div></a></li>
+                    <li><a href="#"><div class="nav-item-wrapper"><i class="fas fa-shopping-cart"></i> Products</div></a></li>
+                    <li><a href="contact.html"><div class="nav-item-wrapper"><i class="fas fa-phone"></i> Contact</div></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Vet Dashboard Section -->
+    <section class="vet-dashboard-section">
+        <div class="container">
+            <div class="welcome-banner">
+                <div class="welcome-info">
+                    <h1>Welcome back, Dr. Michael Chen!</h1>
+                    <p>Here's your veterinary practice overview for today. You have 5 appointments scheduled and 12 medical records to review.</p>
+                </div>
+                <div class="vet-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">248</div>
+                        <div class="stat-label">Total Patients</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Today's Appointments</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Pending Reviews</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-calendar-alt"></i> Today's Appointments</h3>
+                        <a href="#" class="card-action">View All</a>
+                    </div>
+                    <div class="appointment-list">
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>Max - Golden Retriever</h4>
+                                <p>Annual Checkup - Sarah Johnson</p>
+                            </div>
+                            <div class="appointment-time">9:00 AM</div>
+                            <div class="appointment-status status-confirmed">Confirmed</div>
+                        </div>
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>Luna - Persian Cat</h4>
+                                <p>Vaccination - Emily Davis</p>
+                            </div>
+                            <div class="appointment-time">10:30 AM</div>
+                            <div class="appointment-status status-confirmed">Confirmed</div>
+                        </div>
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>Buddy - Beagle</h4>
+                                <p>Dental Cleaning - Robert Wilson</p>
+                            </div>
+                            <div class="appointment-time">2:00 PM</div>
+                            <div class="appointment-status status-pending">Pending</div>
+                        </div>
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>Bella - Labrador</h4>
+                                <p>Follow-up - Jennifer Martinez</p>
+                            </div>
+                            <div class="appointment-time">3:30 PM</div>
+                            <div class="appointment-status status-confirmed">Confirmed</div>
+                        </div>
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>Charlie - Siamese Cat</h4>
+                                <p>Health Check - Thomas Brown</p>
+                            </div>
+                            <div class="appointment-time">4:30 PM</div>
+                            <div class="appointment-status status-completed">Completed</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-file-medical"></i> Recent Medical Records</h3>
+                        <a href="#" class="card-action">View All</a>
+                    </div>
+                    <div class="medical-records">
+                        <div class="record-item">
+                            <div class="record-info">
+                                <h4>Max - Golden Retriever</h4>
+                                <p>Annual Vaccination Record</p>
+                            </div>
+                            <div class="record-date">May 15, 2023</div>
+                            <button class="view-button">View</button>
+                        </div>
+                        <div class="record-item">
+                            <div class="record-info">
+                                <h4>Luna - Persian Cat</h4>
+                                <p>Dental Cleaning Report</p>
+                            </div>
+                            <div class="record-date">May 10, 2023</div>
+                            <button class="view-button">View</button>
+                        </div>
+                        <div class="record-item">
+                            <div class="record-info">
+                                <h4>Buddy - Beagle</h4>
+                                <p>Blood Test Results</p>
+                            </div>
+                            <div class="record-date">May 8, 2023</div>
+                            <button class="view-button">View</button>
+                        </div>
+                        <div class="record-item">
+                            <div class="record-info">
+                                <h4>Bella - Labrador</h4>
+                                <p>X-Ray Report - Hind Leg</p>
+                            </div>
+                            <div class="record-date">May 5, 2023</div>
+                            <button class="view-button">View</button>
+                        </div>
+                        <div class="record-item">
+                            <div class="record-info">
+                                <h4>Charlie - Siamese Cat</h4>
+                                <p>Annual Health Checkup</p>
+                            </div>
+                            <div class="record-date">May 3, 2023</div>
+                            <button class="view-button">View</button>
+                        </div>
+                        <div class="record-item">
+                            <div class="record-info">
+                                <h4>Daisy - Poodle</h4>
+                                <p>Skin Allergy Test Results</p>
+                            </div>
+                            <div class="record-date">May 1, 2023</div>
+                            <button class="view-button">View</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-clock"></i> Available Slots</h3>
+                        <a href="#" class="card-action">Manage</a>
+                    </div>
+                    <div class="appointment-list">
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>Tomorrow</h4>
+                                <p>Available slots for booking</p>
+                            </div>
+                            <div class="appointment-time">3 slots</div>
+                        </div>
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>May 20, 2023</h4>
+                                <p>Available slots for booking</p>
+                            </div>
+                            <div class="appointment-time">5 slots</div>
+                        </div>
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>May 21, 2023</h4>
+                                <p>Available slots for booking</p>
+                            </div>
+                            <div class="appointment-time">7 slots</div>
+                        </div>
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>May 22, 2023</h4>
+                                <p>Available slots for booking</p>
+                            </div>
+                            <div class="appointment-time">4 slots</div>
+                        </div>
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>May 23, 2023</h4>
+                                <p>Available slots for booking</p>
+                            </div>
+                            <div class="appointment-time">6 slots</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-section">
+                <div class="profile-header">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Dr. Michael Chen" class="profile-avatar">
+                    <div class="profile-info">
+                        <h2>Dr. Michael Chen</h2>
+                        <p>Chief Veterinary Officer</p>
+                        <p>Happy Paws Veterinary Clinic</p>
+                        <p>Specialization: Small Animal Medicine</p>
+                    </div>
+                </div>
+                
+                <form class="profile-details">
+                    <div class="detail-group">
+                        <label>First Name</label>
+                        <input type="text" value="Michael" readonly>
+                    </div>
+                    <div class="detail-group">
+                        <label>Last Name</label>
+                        <input type="text" value="Chen" readonly>
+                    </div>
+                    <div class="detail-group">
+                        <label>Email</label>
+                        <input type="email" value="michael.chen@furevercare.com" readonly>
+                    </div>
+                    <div class="detail-group">
+                        <label>Phone</label>
+                        <input type="tel" value="(555) 123-4567">
+                    </div>
+                    <div class="detail-group">
+                        <label>Clinic Name</label>
+                        <input type="text" value="Happy Paws Veterinary Clinic">
+                    </div>
+                    <div class="detail-group">
+                        <label>Specialization</label>
+                        <select>
+                            <option>Small Animal Medicine</option>
+                            <option>Large Animal Medicine</option>
+                            <option>Surgery</option>
+                            <option>Dermatology</option>
+                            <option>Ophthalmology</option>
+                        </select>
+                    </div>
+                    <div class="detail-group">
+                        <label>Bio</label>
+                        <textarea>Dr. Michael Chen is a dedicated veterinarian with over 15 years of experience in small animal medicine. He is passionate about providing the best care for pets and educating pet owners about preventive health measures.</textarea>
+                    </div>
+                    <button type="submit" class="update-profile-button">Update Profile</button>
+                </form>
+                
+                <div class="quick-actions">
+                    <a href="#" class="action-button">
+                        <i class="fas fa-calendar-plus"></i> New Appointment
+                    </a>
+                    <a href="#" class="action-button">
+                        <i class="fas fa-file-medical-alt"></i> Add Medical Record
+                    </a>
+                    <a href="#" class="action-button">
+                        <i class="fas fa-user-plus"></i> Add Patient
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">FurEver Care</div>
+            <p class="footer-description">Your trusted companion for all things pet care. We're dedicated to improving the lives of pets and their owners through innovative technology and a caring community.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Services</a>
+                <a href="#">Products</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 FurEver Care. All rights reserved. Made with <i class="fas fa-heart" style="color: var(--secondary);"></i> for pets everywhere.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile Menu Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                
+                // Change icon between bars and times
+                const icon = mobileMenuBtn.querySelector('i');
+                if (icon.classList.contains('fa-bars')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Close mobile menu when clicking on a link
+            const navLinks = mainNav.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mainNav.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+            
+            // View Buttons
+            const viewButtons = document.querySelectorAll('.view-button');
+            
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // In a real application, this would open the medical record
+                    console.log('View medical record clicked');
+                    
+                    // For demo, we'll show an alert
+                    alert('Opening medical record viewer...');
+                });
+            });
+            
+            // Profile Form
+            const profileForm = document.querySelector('.profile-details');
+            
+            profileForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // In a real application, this would update the profile
+                console.log('Profile updated');
+                
+                // For demo, we'll show an alert
+                alert('Profile updated successfully!');
+            });
+        });
+    </script>
+</body>
+</html>

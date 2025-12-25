@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Products - FurEver Care</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/petproduct.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+         <div class="user-info">
+  <span id="welcomeName"></span> |
+  <span id="visitCount"></span> |
+  <span id="liveClock"></span>
+</div>
+        <div class="container header-content">
+            <div class="logo">
+                <svg viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#8a2be2" />
+                            <stop offset="100%" style="stop-color:#ff6b6b" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Paw print icon -->
+                    <g transform="translate(10, 10)">
+                        <!-- Main pad -->
+                        <ellipse cx="20" cy="25" rx="12" ry="9" fill="url(#logoGradient)" />
+                        <!-- Toe pads -->
+                        <circle cx="10" cy="10" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="20" cy="8" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="30" cy="10" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="15" cy="20" r="4.5" fill="url(#logoGradient)" />
+                    </g>
+                    <!-- Text -->
+                    <text x="50" y="37" font-family="Montserrat, sans-serif" font-weight="700" font-size="22" fill="url(#logoGradient)">FurEver Care</text>
+                </svg>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="./About Us Page.html">About</a></li>
+                    <li><a href="petcare.html">Pet Care</a></li>
+                    <li><a href="./Pet Product Showcase Page.html">Pet Products</a></li>
+                    <li><a href="./Emergency & Vet Help Page.html">Help</a></li>
+                    <li><a href="./Feedback Page.html">Feedback</a></li>
+                    <li><a href="./contact.html">Contact</a></li> </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Products Section -->
+     <div class="hero-about">
+            <div class="container hero-content">
+            <h1>Pet Products</h1>
+            <p>Discover premium products for your furry friends, carefully selected for quality and safety</p>
+            </div>
+        </div>
+        <div class="container">
+            
+           
+            
+            <div class="product-categories">
+                <button class="category-btn active" data-category="all">All Products</button>
+                <button class="category-btn" data-category="dog-food">Dog Food</button>
+                <button class="category-btn" data-category="cat-food">Cat Food</button>
+                <button class="category-btn" data-category="toys">Toys</button>
+                <button class="category-btn" data-category="grooming">Grooming</button>
+                <button class="category-btn" data-category="health">Health</button>
+                <button class="category-btn" data-category="bedding">Bedding</button>
+                <button class="category-btn" data-category="apparel">Apparel</button>
+            </div>
+            
+            <div class="product-filters">
+                <div class="filters-header">
+                    <h3><i class="fas fa-filter"></i> Filter Products</h3>
+                </div>
+                
+                <div class="active-filters" id="activeFilters">
+                    <!-- Active filter tags will be added here dynamically -->
+                </div>
+                
+                <div class="filters-content">
+                    <div class="filter-group">
+                        <label><i class="fas fa-dollar-sign"></i> Price Range</label>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <input type="checkbox" id="price1" data-filter="price" data-value="under-25">
+                                <label for="price1">Under $25</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="price2" data-filter="price" data-value="25-50">
+                                <label for="price2">$25 - $50</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="price3" data-filter="price" data-value="50-100">
+                                <label for="price3">$50 - $100</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="price4" data-filter="price" data-value="over-100">
+                                <label for="price4">Over $100</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label><i class="fas fa-tag"></i> Brand</label>
+                        <select id="brandFilter" data-filter="brand">
+                            <option value="">All Brands</option>
+                            <option value="premium-pet">Premium Pet</option>
+                            <option value="natural-choice">Natural Choice</option>
+                            <option value="healthy-paws">Healthy Paws</option>
+                            <option value="happy-tails">Happy Tails</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label><i class="fas fa-paw"></i> Pet Type</label>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <input type="checkbox" id="dog" data-filter="pet" data-value="dog">
+                                <label for="dog">Dogs</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="cat" data-filter="pet" data-value="cat">
+                                <label for="cat">Cats</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="other" data-filter="pet" data-value="other">
+                                <label for="other">Other Pets</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label><i class="fas fa-star"></i> Rating</label>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <input type="checkbox" id="rating5" data-filter="rating" data-value="5">
+                                <label for="rating5">5 Stars</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="rating4" data-filter="rating" data-value="4">
+                                <label for="rating4">4 Stars & Up</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="rating3" data-filter="rating" data-value="3">
+                                <label for="rating3">3 Stars & Up</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="apply-filters-button" id="applyFilters">Apply Filters</button>
+                    <button class="clear-filters-button" id="clearFilters">Clear All Filters</button>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <div class="product-card" data-category="dog-food" data-price="45.99" data-brand="premium-pet" data-pet="dog" data-rating="4.5">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Premium Dog Food" class="product-image">
+                    <div class="product-content">
+                        <div class="product-category">Dog Food</div>
+                        <h3 class="product-title">Premium Adult Dog Food</h3>
+                        <p class="product-description">High-quality protein source with added vitamins and minerals for optimal health.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.5 (324 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$45.99</span>
+                            <span class="original-price">$55.99</span>
+                            <span class="discount-badge">18% OFF</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="buy-button">Buy Now</button>
+                            <button class="cart-button">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="toys" data-price="24.99" data-brand="happy-tails" data-pet="dog" data-rating="5">
+                    <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Interactive Dog Toy" class="product-image">
+                    <div class="product-content">
+                        <div class="product-category">Toys</div>
+                        <h3 class="product-title">Interactive Puzzle Toy</h3>
+                        <p class="product-description">Mental stimulation toy that dispenses treats as your dog plays and solves puzzles.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0 (189 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$24.99</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="buy-button">Buy Now</button>
+                            <button class="cart-button">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="grooming" data-price="34.99" data-brand="natural-choice" data-pet="cat" data-rating="4">
+                    <img src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cat Grooming Kit" class="product-image">
+                    <div class="product-content">
+                        <div class="product-category">Grooming</div>
+                        <h3 class="product-title">Professional Cat Grooming Kit</h3>
+                        <p class="product-description">Complete grooming set with brushes, nail clippers, and gentle shampoos.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>4.0 (156 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$34.99</span>
+                            <span class="original-price">$42.99</span>
+                            <span class="discount-badge">19% OFF</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="buy-button">Buy Now</button>
+                            <button class="cart-button">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="cat-food" data-price="38.99" data-brand="premium-pet" data-pet="cat" data-rating="5">
+                    <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cat Food" class="product-image">
+                    <div class="product-content">
+                        <div class="product-category">Cat Food</div>
+                        <h3 class="product-title">Grain-Free Cat Food</h3>
+                        <p class="product-description">Premium grain-free formula with real meat and no artificial preservatives.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0 (267 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$38.99</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="buy-button">Buy Now</button>
+                            <button class="cart-button">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="bedding" data-price="79.99" data-brand="healthy-paws" data-pet="dog" data-rating="4.7">
+                    <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Orthopedic Dog Bed" class="product-image">
+                    <div class="product-content">
+                        <div class="product-category">Bedding</div>
+                        <h3 class="product-title">Orthopedic Memory Foam Bed</h3>
+                        <p class="product-description">Luxurious memory foam bed that provides optimal support for joints and muscles.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.7 (412 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$79.99</span>
+                            <span class="original-price">$99.99</span>
+                            <span class="discount-badge">20% OFF</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="buy-button">Buy Now</button>
+                            <button class="cart-button">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="health" data-price="28.99" data-brand="natural-choice" data-pet="dog" data-rating="4.2">
+                    <img src="./diamond-rehab-thailand-_xoVogHqGkI-unsplash.jpg" alt="Pet Supplements" class="product-image">
+                    <div class="product-content">
+                        <div class="product-category">Health</div>
+                        <h3 class="product-title">Joint Health Supplements</h3>
+                        <p class="product-description">Glucosamine and chondroitin supplements to support joint health and mobility.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>4.2 (198 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$28.99</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="buy-button">Buy Now</button>
+                            <button class="cart-button">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- New Apparel Product -->
+                <div class="product-card" data-category="apparel" data-price="19.99" data-brand="happy-tails" data-pet="dog" data-rating="4.3">
+                    <img src="./howard-senton-iPShEQfWbxQ-unsplash.jpg" alt="Pet Apparel" class="product-image">
+                    <div class="product-content">
+                        <div class="product-category">Apparel</div>
+                        <h3 class="product-title">Cozy Dog Sweater</h3>
+                        <p class="product-description">Warm and comfortable sweater for chilly days, made with soft, non-irritating material.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>4.3 (89 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$19.99</span>
+                            <span class="original-price">$24.99</span>
+                            <span class="discount-badge">20% OFF</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="buy-button">Buy Now</button>
+                            <button class="cart-button">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Bedding Product -->
+                <div class="product-card" data-category="bedding" data-price="49.99" data-brand="premium-pet" data-pet="cat" data-rating="4.5">
+                    <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cat Bed" class="product-image">
+                    <div class="product-content">
+                        <div class="product-category">Bedding</div>
+                        <h3 class="product-title">Luxury Cat Cave Bed</h3>
+                        <p class="product-description">Cozy cave-style bed that provides security and warmth for cats who love to burrow.</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.5 (156 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$49.99</span>
+                            <span class="original-price">$59.99</span>
+                            <span class="discount-badge">17% OFF</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="buy-button">Buy Now</button>
+                            <button class="cart-button">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search"></i>
+                <h3>No products found</h3>
+                <p>Try adjusting your filters to see more results</p>
+            </div>
+            
+            <div class="featured-products">
+                <div class="featured-header">
+                    <h3><i class="fas fa-fire"></i> Featured Products</h3>
+                </div>
+                
+                <div class="featured-products-grid">
+                    <div class="featured-product-card">
+                        <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Dog Training Collar" class="featured-product-image">
+                        <div class="featured-product-content">
+                            <h4 class="featured-product-title">Smart Training Collar</h4>
+                            <div class="featured-product-price">$89.99</div>
+                            <button class="featured-buy-button">Buy Now</button>
+                        </div>
+                    </div>
+                    
+                    <div class="featured-product-card">
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Cat Litter Box" class="featured-product-image">
+                        <div class="featured-product-content">
+                            <h4 class="featured-product-title">Self-Cleaning Litter Box</h4>
+                            <div class="featured-product-price">$149.99</div>
+                            <button class="featured-buy-button">Buy Now</button>
+                        </div>
+                    </div>
+                    
+                    <div class="featured-product-card">
+                        <img src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Pet Camera" class="featured-product-image">
+                        <div class="featured-product-content">
+                            <h4 class="featured-product-title">HD Pet Camera</h4>
+                            <div class="featured-product-price">$59.99</div>
+                            <button class="featured-buy-button">Buy Now</button>
+                        </div>
+                    </div>
+                    
+                    <div class="featured-product-card">
+                        <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Pet Carrier" class="featured-product-image">
+                        <div class="featured-product-content">
+                            <h4 class="featured-product-title">Airline Approved Carrier</h4>
+                            <div class="featured-product-price">$45.99</div>
+                            <button class="featured-buy-button">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">FurEver Care</div>
+            <p class="footer-description">Your trusted companion for all things pet care. We're dedicated to improving the lives of pets and their owners through innovative technology and a caring community.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                
+            </div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Services</a>
+                <a href="#">Products</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 FurEver Care. All rights reserved. Made with <i class="fas fa-heart" style="color: var(--secondary);"></i> for pets everywhere.
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Filter applied successfully!</span>
+    </div>
+    
+    <script>
+        // Mobile Menu Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                
+                // Change icon between bars and times
+                const icon = mobileMenuBtn.querySelector('i');
+                if (icon.classList.contains('fa-bars')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Close mobile menu when clicking on a link
+            const navLinks = mainNav.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mainNav.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+            
+            // Product filtering functionality
+            const productsGrid = document.getElementById('productsGrid');
+            const productCards = productsGrid.querySelectorAll('.product-card');
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const applyFiltersBtn = document.getElementById('applyFilters');
+            const clearFiltersBtn = document.getElementById('clearFilters');
+            const activeFiltersContainer = document.getElementById('activeFilters');
+            const noResults = document.getElementById('noResults');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            // Store active filters
+            let activeFilters = {
+                category: 'all',
+                price: [],
+                brand: '',
+                pet: [],
+                rating: []
+            };
+            
+            // Category filter
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Update active filters
+                    activeFilters.category = this.getAttribute('data-category');
+                    
+                    // Apply filters
+                    filterProducts();
+                });
+            });
+            
+            // Apply filters button
+            applyFiltersBtn.addEventListener('click', function() {
+                // Get all filter inputs
+                const priceCheckboxes = document.querySelectorAll('input[data-filter="price"]:checked');
+                const brandSelect = document.getElementById('brandFilter');
+                const petCheckboxes = document.querySelectorAll('input[data-filter="pet"]:checked');
+                const ratingCheckboxes = document.querySelectorAll('input[data-filter="rating"]:checked');
+                
+                // Update active filters
+                activeFilters.price = Array.from(priceCheckboxes).map(cb => cb.getAttribute('data-value'));
+                activeFilters.brand = brandSelect.value;
+                activeFilters.pet = Array.from(petCheckboxes).map(cb => cb.getAttribute('data-value'));
+                activeFilters.rating = Array.from(ratingCheckboxes).map(cb => cb.getAttribute('data-value'));
+                
+                // Apply filters
+                filterProducts();
+                
+                // Show toast notification
+                showToast('Filters applied successfully!');
+            });
+            
+            // Clear filters button
+            clearFiltersBtn.addEventListener('click', function() {
+                // Reset all filter inputs
+                document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+                document.getElementById('brandFilter').value = '';
+                
+                // Reset active filters
+                activeFilters = {
+                    category: 'all',
+                    price: [],
+                    brand: '',
+                    pet: [],
+                    rating: []
+                };
+                
+                // Reset category button
+                categoryBtns.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.getAttribute('data-category') === 'all') {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // Apply filters
+                filterProducts();
+                
+                // Show toast notification
+                showToast('All filters cleared!');
+            });
+            
+            // Filter products function
+            function filterProducts() {
+                let visibleCount = 0;
+                
+                // Clear active filter tags
+                activeFiltersContainer.innerHTML = '';
+                
+                // Add active filter tags
+                if (activeFilters.category !== 'all') {
+                    addFilterTag('Category', activeFilters.category);
+                }
+                
+                activeFilters.price.forEach(price => {
+                    addFilterTag('Price', price);
+                });
+                
+                if (activeFilters.brand) {
+                    addFilterTag('Brand', activeFilters.brand);
+                }
+                
+                activeFilters.pet.forEach(pet => {
+                    addFilterTag('Pet', pet);
+                });
+                
+                activeFilters.rating.forEach(rating => {
+                    addFilterTag('Rating', rating + ' stars');
+                });
+                
+                // Filter products
+                productCards.forEach(card => {
+                    let show = true;
+                    
+                    // Category filter
+                    if (activeFilters.category !== 'all' && card.getAttribute('data-category') !== activeFilters.category) {
+                        show = false;
+                    }
+                    
+                    // Price filter
+                    if (activeFilters.price.length > 0) {
+                        const price = parseFloat(card.getAttribute('data-price'));
+                        let priceMatch = false;
+                        
+                        activeFilters.price.forEach(range => {
+                            if (range === 'under-25' && price < 25) priceMatch = true;
+                            if (range === '25-50' && price >= 25 && price <= 50) priceMatch = true;
+                            if (range === '50-100' && price > 50 && price <= 100) priceMatch = true;
+                            if (range === 'over-100' && price > 100) priceMatch = true;
+                        });
+                        
+                        if (!priceMatch) show = false;
+                    }
+                    
+                    
+                    if (activeFilters.brand && card.getAttribute('data-brand') !== activeFilters.brand) {
+                        show = false;
+                    }
+                    
+                  
+                    if (activeFilters.pet.length > 0 && !activeFilters.pet.includes(card.getAttribute('data-pet'))) {
+                        show = false;
+                    }
+                    
+              
+                    if (activeFilters.rating.length > 0) {
+                        const rating = parseFloat(card.getAttribute('data-rating'));
+                        let ratingMatch = false;
+                        
+                        activeFilters.rating.forEach(minRating => {
+                            if (rating >= parseFloat(minRating)) ratingMatch = true;
+                        });
+                        
+                        if (!ratingMatch) show = false;
+                    }
+                    
+                
+                    if (show) {
+                        card.classList.remove('hidden');
+                        card.classList.add('fade-in');
+                        visibleCount++;
+                    } else {
+                        card.classList.add('fade-out');
+                        setTimeout(() => {
+                            card.classList.add('hidden');
+                            card.classList.remove('fade-out');
+                        }, 300);
+                    }
+                });
+                
+                
+                if (visibleCount === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+                
+              
+                if (visibleCount > 0 && visibleCount < 2) {
+                  
+                    showToast('Only one product matches your filters. Try adjusting your criteria.');
+                }
+            }
+            
+        
+            function addFilterTag(type, value) {
+                const tag = document.createElement('div');
+                tag.className = 'filter-tag';
+                tag.innerHTML = `${type}: ${value} <i class="fas fa-times"></i>`;
+                
+            
+                tag.querySelector('i').addEventListener('click', function() {
+              
+                    if (type === 'Category') {
+                        activeFilters.category = 'all';
+                        categoryBtns.forEach(btn => {
+                            btn.classList.remove('active');
+                            if (btn.getAttribute('data-category') === 'all') {
+                                btn.classList.add('active');
+                            }
+                        });
+                    } else if (type === 'Price') {
+                        activeFilters.price = activeFilters.price.filter(p => p !== value);
+                        document.querySelector(`input[data-filter="price"][data-value="${value}"]`).checked = false;
+                    } else if (type === 'Brand') {
+                        activeFilters.brand = '';
+                        document.getElementById('brandFilter').value = '';
+                    } else if (type === 'Pet') {
+                        activeFilters.pet = activeFilters.pet.filter(p => p !== value);
+                        document.querySelector(`input[data-filter="pet"][data-value="${value}"]`).checked = false;
+                    } else if (type === 'Rating') {
+                        activeFilters.rating = activeFilters.rating.filter(r => r !== value.replace(' stars', ''));
+                        document.querySelector(`input[data-filter="rating"][data-value="${value.replace(' stars', '')}"]`).checked = false;
+                    }
+                    
+                    
+                    filterProducts();
+                    
+                
+                    showToast('Filter removed!');
+                });
+                
+                activeFiltersContainer.appendChild(tag);
+            }
+            
+      
+            function showToast(message) {
+                toastMessage.textContent = message;
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+            
+            
+            const buyButtons = document.querySelectorAll('.buy-button, .featured-buy-button');
+            
+            buyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Get product name
+                    const productCard = this.closest('.product-card, .featured-product-card');
+                    const productName = productCard.querySelector('.product-title, .featured-product-title').textContent;
+                    
+                    
+                    showToast(`${productName} added to cart!`);
+                });
+            });
+            
+            // Cart Buttons
+            const cartButtons = document.querySelectorAll('.cart-button');
+            
+            cartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Get product name
+                    const productCard = this.closest('.product-card');
+                    const productName = productCard.querySelector('.product-title').textContent;
+                    
+                    // Show toast notification
+                    showToast(`${productName} added to cart!`);
+                });
+            });
+        });
+
+        let username = sessionStorage.getItem("furever_name") || "Guest";
+
+document.getElementById("welcomeName").innerText = `👋 Welcome, ${username}`;
+
+let visits = localStorage.getItem("visitCount") || 0;
+visits++;
+localStorage.setItem("visitCount", visits);
+document.getElementById("visitCount").innerText = `Visits: ${visits}`;
+
+function updateClock() {
+  const now = new Date();
+  const formatted = now.toLocaleString();
+  document.getElementById("liveClock").innerText = formatted;
+}
+setInterval(updateClock, 1000);
+updateClock();
+    </script>
+</body>
+</html>

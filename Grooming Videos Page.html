@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grooming Videos - FurEver Care</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8a2be2;
+            --secondary: #ff6b6b;
+            --accent: #4ecdc4;
+            --dark: #121212;
+            --dark-light: #1e1e1e;
+            --text: #f5f5f5;
+            --text-secondary: #b0b0b0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, rgba(18, 18, 18, 0.95), rgba(30, 30, 30, 0.9));
+            padding: 1.2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo svg {
+            height: 40px;
+            width: auto;
+        }
+        
+        .tagline {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: -5px;
+            font-style: italic;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+        
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+            overflow: hidden;
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+        
+        nav a:hover::before {
+            left: 100%;
+            opacity: 1;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: fit-content;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transform: translateX(-50%) scaleX(0);
+            transform-origin: center;
+            transition: transform 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+        
+        nav a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(138, 43, 226, 0.7), 0 0 20px rgba(138, 43, 226, 0.5);
+        }
+        
+        nav a .nav-item-wrapper {
+            position: relative;
+            z-index: 1;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover .nav-item-wrapper {
+            background: rgba(138, 43, 226, 0.1);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.2);
+        }
+        
+        nav a i {
+            margin-right: 8px;
+            transition: all 0.3s ease;
+            transform: translateY(0);
+            display: inline-block;
+            font-size: 1rem;
+        }
+        
+        nav a:hover i {
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Grooming Videos Section */
+        .grooming-videos-section {
+            padding: 10rem 0 5rem;
+            background-color: var(--dark);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .video-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-button {
+            padding: 0.8rem 1.5rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            color: var(--text);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-button:hover {
+            background-color: rgba(138, 43, 226, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .filter-button.active {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-color: transparent;
+        }
+        
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .video-card {
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.2);
+        }
+        
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .video-card:hover .video-thumbnail img {
+            transform: scale(1.05);
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(138, 43, 226, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .play-button:hover {
+            background: var(--primary);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .play-button i {
+            color: white;
+            font-size: 1.5rem;
+            margin-left: 3px;
+        }
+        
+        .video-duration {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        
+        .video-content {
+            padding: 1.5rem;
+        }
+        
+        .video-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        
+        .video-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .video-views {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .video-date {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .video-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .author-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .author-name {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .video-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .video-tag {
+            padding: 0.3rem 0.8rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .featured-video {
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 3rem;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .featured-video-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .featured-video-main {
+            flex: 1;
+            position: relative;
+        }
+        
+        .featured-video-thumbnail {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .featured-video-info {
+            padding: 2rem;
+        }
+        
+        .featured-video-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+        
+        .featured-video-description {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .featured-video-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .featured-video-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .featured-author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .featured-author-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .featured-author-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .featured-video-stats {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+        }
+        
+        .stat-item i {
+            color: var(--primary);
+        }
+        
+        .video-playlist {
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .playlist-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .playlist-header h3 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .playlist-header h3 i {
+            color: var(--accent);
+        }
+        
+        .playlist-videos {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .playlist-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .playlist-item:hover {
+            background-color: rgba(138, 43, 226, 0.1);
+        }
+        
+        .playlist-thumbnail {
+            width: 120px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .playlist-info {
+            flex: 1;
+        }
+        
+        .playlist-title {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            line-height: 1.4;
+        }
+        
+        .playlist-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-light);
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-description {
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-icons a {
+            color: var(--text);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            width: 80%;
+            margin: 0 auto;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .featured-video-main {
+                height: 300px;
+            }
+            
+            .featured-video-thumbnail {
+                height: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            
+            .logo {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .logo svg {
+                height: 35px;
+            }
+            
+            .tagline {
+                font-size: 0.7rem;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(18, 18, 18, 0.98);
+                backdrop-filter: blur(10px);
+                padding: 1rem 0;
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+                z-index: 999;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            }
+            
+            nav.active {
+                transform: translateY(0);
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .grooming-videos-section {
+                padding: 8rem 0 4rem;
+            }
+            
+            .section-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .featured-video-content {
+                flex-direction: column;
+            }
+            
+            .featured-video-main {
+                height: 250px;
+            }
+            
+            .playlist-item {
+                flex-direction: column;
+            }
+            
+            .playlist-thumbnail {
+                width: 100%;
+                height: 150px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .social-icons {
+                gap: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                width: 95%;
+            }
+            
+            .logo svg {
+                height: 30px;
+            }
+            
+            .tagline {
+                font-size: 0.65rem;
+            }
+            
+            .section-header h1 {
+                font-size: 1.9rem;
+            }
+            
+            .filter-button {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-video-title {
+                font-size: 1.4rem;
+            }
+            
+            .featured-video-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .featured-video-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .footer-logo {
+                font-size: 1.6rem;
+            }
+            
+            .footer-description {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <svg viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#8a2be2" />
+                            <stop offset="100%" style="stop-color:#ff6b6b" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Paw print icon -->
+                    <g transform="translate(10, 10)">
+                        <!-- Main pad -->
+                        <ellipse cx="20" cy="25" rx="12" ry="9" fill="url(#logoGradient)" />
+                        <!-- Toe pads -->
+                        <circle cx="10" cy="10" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="20" cy="8" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="30" cy="10" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="15" cy="20" r="4.5" fill="url(#logoGradient)" />
+                    </g>
+                    <!-- Text -->
+                    <text x="50" y="37" font-family="Montserrat, sans-serif" font-weight="700" font-size="22" fill="url(#logoGradient)">FurEver Care</text>
+                </svg>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html"><div class="nav-item-wrapper"><i class="fas fa-home"></i> Home</div></a></li>
+                    <li><a href="#"><div class="nav-item-wrapper"><i class="fas fa-info-circle"></i> About Us</div></a></li>
+                    <li><a href="#"><div class="nav-item-wrapper"><i class="fas fa-paw"></i> Services</div></a></li>
+                    <li><a href="#"><div class="nav-item-wrapper"><i class="fas fa-shopping-cart"></i> Products</div></a></li>
+                    <li><a href="contact.html"><div class="nav-item-wrapper"><i class="fas fa-phone"></i> Contact</div></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Grooming Videos Section -->
+    <section class="grooming-videos-section">
+        <div class="container">
+            <div class="section-header">
+                <h1>Pet Grooming Videos</h1>
+                <p>Learn professional grooming techniques with our step-by-step video tutorials</p>
+            </div>
+            
+            <div class="video-filters">
+                <button class="filter-button active">All Videos</button>
+                <button class="filter-button">Dogs</button>
+                <button class="filter-button">Cats</button>
+                <button class="filter-button">Bathing</button>
+                <button class="filter-button">Haircutting</button>
+                <button class="filter-button">Nail Trimming</button>
+                <button class="filter-button">Ear Cleaning</button>
+            </div>
+            
+            <div class="featured-video">
+                <div class="featured-video-content">
+                    <div class="featured-video-main">
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80" alt="Featured Video" class="featured-video-thumbnail">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="featured-video-info">
+                        <h2 class="featured-video-title">Complete Guide to Grooming Your Golden Retriever</h2>
+                        <p class="featured-video-description">Learn how to properly groom your Golden Retriever with this comprehensive tutorial. We cover everything from bathing and brushing to trimming and maintaining that beautiful coat.</p>
+                        
+                        <div class="featured-video-meta">
+                            <div class="featured-video-author">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson" class="featured-author-avatar">
+                                <div class="featured-author-info">
+                                    <h4>Sarah Johnson</h4>
+                                    <p>Professional Pet Groomer</p>
+                                </div>
+                            </div>
+                            
+                            <div class="featured-video-stats">
+                                <div class="stat-item">
+                                    <i class="fas fa-eye"></i>
+                                    <span>45,230 views</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>15:42</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>2 weeks ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="video-tags">
+                            <span class="video-tag">Golden Retriever</span>
+                            <span class="video-tag">Long-haired dogs</span>
+                            <span class="video-tag">Complete grooming</span>
+                            <span class="video-tag">Beginner friendly</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="videos-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cat Grooming" class="video-thumbnail-img">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <span class="video-duration">12:35</span>
+                    </div>
+                    <div class="video-content">
+                        <h3 class="video-title">How to Groom a Persian Cat at Home</h3>
+                        <p class="video-description">Step-by-step guide to maintaining your Persian cat's luxurious coat without professional help.</p>
+                        
+                        <div class="video-meta">
+                            <div class="video-views">
+                                <i class="fas fa-eye"></i>
+                                <span>32,150 views</span>
+                            </div>
+                            <div class="video-date">1 week ago</div>
+                        </div>
+                        
+                        <div class="video-author">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen" class="author-avatar">
+                            <span class="author-name">Michael Chen</span>
+                        </div>
+                        
+                        <div class="video-tags">
+                            <span class="video-tag">Persian Cat</span>
+                            <span class="video-tag">Long-haired cats</span>
+                            <span class="video-tag">Home grooming</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Dog Bathing" class="video-thumbnail-img">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <span class="video-duration">8:20</span>
+                    </div>
+                    <div class="video-content">
+                        <h3 class="video-title">Stress-Free Dog Bathing Techniques</h3>
+                        <p class="video-description">Learn how to make bath time enjoyable for your dog with these expert tips and techniques.</p>
+                        
+                        <div class="video-meta">
+                            <div class="video-views">
+                                <i class="fas fa-eye"></i>
+                                <span>28,940 views</span>
+                            </div>
+                            <div class="video-date">3 weeks ago</div>
+                        </div>
+                        
+                        <div class="video-author">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emily Rodriguez" class="author-avatar">
+                            <span class="author-name">Emily Rodriguez</span>
+                        </div>
+                        
+                        <div class="video-tags">
+                            <span class="video-tag">Dog bathing</span>
+                            <span class="video-tag">Anxiety reduction</span>
+                            <span class="video-tag">Positive reinforcement</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Nail Trimming" class="video-thumbnail-img">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <span class="video-duration">6:45</span>
+                    </div>
+                    <div class="video-content">
+                        <h3 class="video-title">Safe Nail Trimming for Dogs and Cats</h3>
+                        <p class="video-description">Master the art of nail trimming with this comprehensive safety guide for all pet owners.</p>
+                        
+                        <div class="video-meta">
+                            <div class="video-views">
+                                <i class="fas fa-eye"></i>
+                                <span>41,670 views</span>
+                            </div>
+                            <div class="video-date">1 month ago</div>
+                        </div>
+                        
+                        <div class="video-author">
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="David Wilson" class="author-avatar">
+                            <span class="author-name">David Wilson</span>
+                        </div>
+                        
+                        <div class="video-tags">
+                            <span class="video-tag">Nail trimming</span>
+                            <span class="video-tag">Safety first</span>
+                            <span class="video-tag">Quick stop</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1601758228847-81c1fb1f4e91?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Poodle Grooming" class="video-thumbnail-img">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <span class="video-duration">18:30</span>
+                    </div>
+                    <div class="video-content">
+                        <h3 class="video-title">Poodle Grooming: Classic Cut Tutorial</h3>
+                        <p class="video-description">Learn how to achieve the perfect classic poodle cut with professional techniques and tools.</p>
+                        
+                        <div class="video-meta">
+                            <div class="video-views">
+                                <i class="fas fa-eye"></i>
+                                <span>35,890 views</span>
+                            </div>
+                            <div class="video-date">2 weeks ago</div>
+                        </div>
+                        
+                        <div class="video-author">
+                            <img src="https://randomuser.me/api/portraits/women/63.jpg" alt="Lisa Thompson" class="author-avatar">
+                            <span class="author-name">Lisa Thompson</span>
+                        </div>
+                        
+                        <div class="video-tags">
+                            <span class="video-tag">Poodle</span>
+                            <span class="video-tag">Classic cut</span>
+                            <span class="video-tag">Professional grooming</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Ear Cleaning" class="video-thumbnail-img">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <span class="video-duration">5:15</span>
+                    </div>
+                    <div class="video-content">
+                        <h3 class="video-title">Proper Ear Cleaning for Dogs</h3>
+                        <p class="video-description">Keep your dog's ears healthy and infection-free with these proper cleaning techniques.</p>
+                        
+                        <div class="video-meta">
+                            <div class="video-views">
+                                <i class="fas fa-eye"></i>
+                                <span>22,340 views</span>
+                            </div>
+                            <div class="video-date">3 weeks ago</div>
+                        </div>
+                        
+                        <div class="video-author">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="James Anderson" class="author-avatar">
+                            <span class="author-name">James Anderson</span>
+                        </div>
+                        
+                        <div class="video-tags">
+                            <span class="video-tag">Ear cleaning</span>
+                            <span class="video-tag">Preventive care</span>
+                            <span class="video-tag">Ear health</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cat Brushing" class="video-thumbnail-img">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <span class="video-duration">7:50</span>
+                    </div>
+                    <div class="video-content">
+                        <h3 class="video-title">Cat Brushing Techniques for Shedding Control</h3>
+                        <p class="video-description">Reduce shedding and keep your cat's coat healthy with these effective brushing techniques.</p>
+                        
+                        <div class="video-meta">
+                            <div class="video-views">
+                                <i class="fas fa-eye"></i>
+                                <span>19,870 views</span>
+                            </div>
+                            <div class="video-date">4 weeks ago</div>
+                        </div>
+                        
+                        <div class="video-author">
+                            <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Jessica Brown" class="author-avatar">
+                            <span class="author-name">Jessica Brown</span>
+                        </div>
+                        
+                        <div class="video-tags">
+                            <span class="video-tag">Cat brushing</span>
+                            <span class="video-tag">Shedding control</span>
+                            <span class="video-tag">Coat health</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-playlist">
+                <div class="playlist-header">
+                    <h3><i class="fas fa-list"></i> Grooming Basics Playlist</h3>
+                    <span class="playlist-count">12 videos</span>
+                </div>
+                
+                <div class="playlist-videos">
+                    <div class="playlist-item">
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Video 1" class="playlist-thumbnail">
+                        <div class="playlist-info">
+                            <h4 class="playlist-title">Introduction to Pet Grooming Tools</h4>
+                            <div class="playlist-meta">
+                                <span>5:30</span>
+                                <span>15,230 views</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="playlist-item">
+                        <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Video 2" class="playlist-thumbnail">
+                        <div class="playlist-info">
+                            <h4 class="playlist-title">Preparing Your Pet for Grooming</h4>
+                            <div class="playlist-meta">
+                                <span>4:15</span>
+                                <span>12,890 views</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="playlist-item">
+                        <img src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Video 3" class="playlist-thumbnail">
+                        <div class="playlist-info">
+                            <h4 class="playlist-title">Basic Brushing Techniques</h4>
+                            <div class="playlist-meta">
+                                <span>6:45</span>
+                                <span>18,450 views</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="playlist-item">
+                        <img src="https://images.unsplash.com/photo-1605478335118-7b271c94e954?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Video 4" class="playlist-thumbnail">
+                        <div class="playlist-info">
+                            <h4 class="playlist-title">Bathing Your Pet Safely</h4>
+                            <div class="playlist-meta">
+                                <span>8:20</span>
+                                <span>21,340 views</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">FurEver Care</div>
+            <p class="footer-description">Your trusted companion for all things pet care. We're dedicated to improving the lives of pets and their owners through innovative technology and a caring community.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Services</a>
+                <a href="#">Products</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 FurEver Care. All rights reserved. Made with <i class="fas fa-heart" style="color: var(--secondary);"></i> for pets everywhere.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile Menu Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                
+                // Change icon between bars and times
+                const icon = mobileMenuBtn.querySelector('i');
+                if (icon.classList.contains('fa-bars')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Close mobile menu when clicking on a link
+            const navLinks = mainNav.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mainNav.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+            
+            // Filter Buttons
+            const filterButtons = document.querySelectorAll('.filter-button');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Here you would typically filter the videos based on the selected category
+                    // For demo purposes, we'll just log the filter
+                    console.log('Filter selected:', this.textContent);
+                });
+            });
+            
+            // Play Button Click
+            const playButtons = document.querySelectorAll('.play-button');
+            
+            playButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // In a real application, this would open the video player
+                    console.log('Play video clicked');
+                    
+                    // For demo, we'll show an alert
+                    alert('Video player would open here in a real application');
+                });
+            });
+            
+            // Playlist Item Click
+            const playlistItems = document.querySelectorAll('.playlist-item');
+            
+            playlistItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // In a real application, this would play the selected video
+                    console.log('Playlist item clicked:', this.querySelector('.playlist-title').textContent);
+                    
+                    // For demo, we'll show an alert
+                    alert('Playing: ' + this.querySelector('.playlist-title').textContent);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

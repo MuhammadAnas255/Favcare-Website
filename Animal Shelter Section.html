@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Shelter Dashboard - FurEver Care</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/shelter-dashboard.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        
+        <div class="container header-content">
+            <div class="logo">
+                <svg viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#8a2be2" />
+                            <stop offset="100%" style="stop-color:#ff6b6b" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Paw print icon -->
+                    <g transform="translate(10, 10)">
+                        <!-- Main pad -->
+                        <ellipse cx="20" cy="25" rx="12" ry="9" fill="url(#logoGradient)" />
+                        <!-- Toe pads -->
+                        <circle cx="10" cy="10" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="20" cy="8" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="30" cy="10" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="15" cy="20" r="4.5" fill="url(#logoGradient)" />
+                    </g>
+                    <!-- Text -->
+                    <text x="50" y="37" font-family="Montserrat, sans-serif" font-weight="700" font-size="22" fill="url(#logoGradient)">FurEver Care</text>
+                </svg>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html"><div class="nav-item-wrapper"><i class="fas fa-home"></i> Home</div></a></li>
+                    <li><a href="#"><div class="nav-item-wrapper"><i class="fas fa-info-circle"></i> About Us</div></a></li>
+                    <li><a href="#"><div class="nav-item-wrapper"><i class="fas fa-paw"></i> Services</div></a></li>
+                    <li><a href="#"><div class="nav-item-wrapper"><i class="fas fa-shopping-cart"></i> Products</div></a></li>
+                    <li><a href="contact.html"><div class="nav-item-wrapper"><i class="fas fa-phone"></i> Contact</div></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Shelter Dashboard Section -->
+    <section class="shelter-dashboard-section">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1>Happy Tails Animal Shelter</h1>
+                    <p>Providing a safe haven for abandoned animals and finding them loving forever homes</p>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">45</div>
+                        <div class="hero-stat-label">Adoptable Pets</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">12</div>
+                        <div class="hero-stat-label">Pending Requests</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">156</div>
+                        <div class="hero-stat-label">Successful Adoptions</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-section">
+                <div class="filter-header">
+                    <h3><i class="fas fa-filter"></i> Filter Adoptable Pets</h3>
+                </div>
+                <div class="filter-options">
+                    <button class="filter-button active" data-filter="all">All Pets</button>
+                    <button class="filter-button" data-filter="dog">Dogs</button>
+                    <button class="filter-button" data-filter="cat">Cats</button>
+                    <button class="filter-button" data-filter="bird">Birds</button>
+                    <button class="filter-button" data-filter="other">Other</button>
+                </div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-heart"></i> Adoptable Pets</h3>
+                        <a href="#" class="card-action">View All</a>
+                    </div>
+                    <div class="pet-gallery">
+                        <div class="pet-card" data-type="dog">
+                            <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Max" class="pet-image">
+                            <div class="pet-content">
+                                <h4 class="pet-name">Max</h4>
+                                <div class="pet-details">
+                                    <span class="pet-breed">Golden Retriever</span>
+                                    <span class="pet-age">3 years</span>
+                                </div>
+                                <p class="pet-description">Friendly and energetic, loves playing fetch and going for long walks.</p>
+                                <button class="adopt-button">Adopt Me</button>
+                            </div>
+                        </div>
+                        <div class="pet-card" data-type="cat">
+                            <img src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Luna" class="pet-image">
+                            <div class="pet-content">
+                                <h4 class="pet-name">Luna</h4>
+                                <div class="pet-details">
+                                    <span class="pet-breed">Persian Cat</span>
+                                    <span class="pet-age">2 years</span>
+                                </div>
+                                <p class="pet-description">Gentle and affectionate, enjoys quiet cuddles and sunny windowsills.</p>
+                                <button class="adopt-button">Adopt Me</button>
+                            </div>
+                        </div>
+                        <div class="pet-card" data-type="dog">
+                            <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Buddy" class="pet-image">
+                            <div class="pet-content">
+                                <h4 class="pet-name">Buddy</h4>
+                                <div class="pet-details">
+                                    <span class="pet-breed">Beagle</span>
+                                    <span class="pet-age">4 years</span>
+                                </div>
+                                <p class="pet-description">Curious and friendly, great with kids and other pets.</p>
+                                <button class="adopt-button">Adopt Me</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-clipboard-list"></i> Adoption Requests</h3>
+                        <a href="#" class="card-action">View All</a>
+                    </div>
+                    <div class="adoption-requests">
+                        <div class="request-item">
+                            <div class="request-info">
+                                <h4>Sarah Johnson - Max</h4>
+                                <p>Interested in adopting the Golden Retriever</p>
+                            </div>
+                            <div class="request-date">May 15, 2023</div>
+                            <div class="request-status status-pending">Pending</div>
+                        </div>
+                        <div class="request-item">
+                            <div class="request-info">
+                                <h4>Emily Davis - Luna</h4>
+                                <p>Interested in adopting the Persian Cat</p>
+                            </div>
+                            <div class="request-date">May 14, 2023</div>
+                            <div class="request-status status-approved">Approved</div>
+                        </div>
+                        <div class="request-item">
+                            <div class="request-info">
+                                <h4>Robert Wilson - Buddy</h4>
+                                <p>Interested in adopting the Beagle</p>
+                            </div>
+                            <div class="request-date">May 13, 2023</div>
+                            <div class="request-status status-pending">Pending</div>
+                        </div>
+                        <div class="request-item">
+                            <div class="request-info">
+                                <h4>Michael Brown - Bella</h4>
+                                <p>Interested in adopting the Labrador</p>
+                            </div>
+                            <div class="request-date">May 12, 2023</div>
+                            <div class="request-status status-rejected">Rejected</div>
+                        </div>
+                        <div class="request-item">
+                            <div class="request-info">
+                                <h4>Jennifer Martinez - Charlie</h4>
+                                <p>Interested in adopting the Siamese Cat</p>
+                            </div>
+                            <div class="request-date">May 11, 2023</div>
+                            <div class="request-status status-approved">Approved</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-calendar-alt"></i> Upcoming Events</h3>
+                        <a href="#" class="card-action">Manage</a>
+                    </div>
+                    <div class="event-list">
+                        <div class="event-item">
+                            <div class="event-info">
+                                <h4>Adoption Drive</h4>
+                                <p>Weekend adoption event at Central Park</p>
+                            </div>
+                            <div class="event-date">May 20-21, 2023</div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-info">
+                                <h4>Vaccination Clinic</h4>
+                                <p>Free vaccinations for shelter pets</p>
+                            </div>
+                            <div class="event-date">May 25, 2023</div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-info">
+                                <h4>Fundraiser Gala</h4>
+                                <p>Annual fundraiser to support shelter operations</p>
+                            </div>
+                            <div class="event-date">June 10, 2023</div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-info">
+                                <h4>Pet Care Workshop</h4>
+                                <p>Educational workshop for new pet owners</p>
+                            </div>
+                            <div class="event-date">June 15, 2023</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="success-stories">
+                <div class="success-header">
+                    <h3><i class="fas fa-star"></i> Success Stories</h3>
+                    <p>Heartwarming tales of pets who found their forever homes</p>
+                </div>
+                <div class="stories-grid">
+                    <div class="story-card">
+                        <img src="./bella.jpg.avif" alt="Bella's Story" class="story-image">
+                        <div class="story-content">
+                            <h4 class="story-title">Bella's Journey</h4>
+                            <p class="story-text">After 6 months in our shelter, Bella found her forever home with the Johnson family.</p>
+                            <div class="story-date">May 5, 2023</div>
+                        </div>
+                    </div>
+                    <div class="story-card">
+                        <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Rocky's Story" class="story-image">
+                        <div class="story-content">
+                            <h4 class="story-title">Rocky's New Beginning</h4>
+                            <p class="story-text">Rocky was rescued from the streets and now enjoys a loving home with the Smiths.</p>
+                            <div class="story-date">April 28, 2023</div>
+                        </div>
+                    </div>
+                    <div class="story-card">
+                        <img src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Daisy's Story" class="story-image">
+                        <div class="story-content">
+                            <h4 class="story-title">Daisy's Happy Ending</h4>
+                            <p class="story-text">This sweet kitten was adopted by a young couple who adore her.</p>
+                            <div class="story-date">April 15, 2023</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">FurEver Care</div>
+            <p class="footer-description">Your trusted companion for all things pet care. We're dedicated to improving the lives of pets and their owners through innovative technology and a caring community.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Services</a>
+                <a href="#">Products</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 FurEver Care. All rights reserved. Made with <i class="fas fa-heart" style="color: var(--secondary);"></i> for pets everywhere.
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Filter applied successfully!</span>
+    </div>
+    
+    <script>
+        // Mobile Menu Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                
+                // Change icon between bars and times
+                const icon = mobileMenuBtn.querySelector('i');
+                if (icon.classList.contains('fa-bars')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Close mobile menu when clicking on a link
+            const navLinks = mainNav.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mainNav.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+            
+            // Pet filtering functionality
+            const filterButtons = document.querySelectorAll('.filter-button');
+            const petCards = document.querySelectorAll('.pet-card');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            // Filter button click event
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Get filter value
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    // Filter pets
+                    filterPets(filterValue);
+                    
+                    // Show toast notification
+                    showToast(`${this.textContent} filter applied!`);
+                });
+            });
+            
+            // Filter pets function
+            function filterPets(type) {
+                let visibleCount = 0;
+                
+                petCards.forEach(card => {
+                    const petType = card.getAttribute('data-type');
+                    
+                    if (type === 'all' || petType === type) {
+                        card.classList.remove('hidden');
+                        visibleCount++;
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+                
+                // Show message if no pets match the filter
+                if (visibleCount === 0) {
+                    showToast(`No ${type === 'all' ? 'pets' : type} available at the moment.`);
+                }
+            }
+            
+            // Adopt button click event
+            const adoptButtons = document.querySelectorAll('.adopt-button');
+            adoptButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const petCard = this.closest('.pet-card');
+                    const petName = petCard.querySelector('.pet-name').textContent;
+                    
+                    showToast(`Adoption request submitted for ${petName}!`);
+                });
+            });
+            
+            // Show toast notification function
+            function showToast(message) {
+                toastMessage.textContent = message;
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

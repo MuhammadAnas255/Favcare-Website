@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - FurEver Care</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/feedback.css">
+</head>
+<body>
+    
+    <header>
+          <div class="user-info">
+  <span id="welcomeName"></span> |
+  <span id="visitCount"></span> |
+  <span id="liveClock"></span>
+</div>
+        <div class="container header-content">
+            <div class="logo">
+                <svg viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#8a2be2" />
+                            <stop offset="100%" style="stop-color:#ff6b6b" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <g transform="translate(10, 10)">
+                        
+                        <ellipse cx="20" cy="25" rx="12" ry="9" fill="url(#logoGradient)" />
+    
+                        <circle cx="10" cy="10" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="20" cy="8" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="30" cy="10" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="15" cy="20" r="4.5" fill="url(#logoGradient)" />
+                    </g>
+                    
+                    <text x="50" y="37" font-family="Montserrat, sans-serif" font-weight="700" font-size="22" fill="url(#logoGradient)">FurEver Care</text>
+                </svg>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="./About Us Page.html">About</a></li>
+                    <li><a href="./p">Pet Care</a></li>
+                    <li><a href="./Pet Product Showcase Page.html">Pet Products</a></li>
+                    <li><a href="./Emergency & Vet Help Page.html">Help</a></li>
+                    <li><a href="./Feedback Page.html">Feedback</a></li>
+                    <li><a href="./contact.html">Contact</a></li> </ul>
+            </nav>
+        </div>
+    </header>
+    
+     <div class="hero-about">
+            <div class="container hero-content">
+            <h1>Share Your Feedback</h1>
+            <p>We value your opinion and would love to hear about your experience with FurEver Care</p>
+            </div>
+        </div>
+    <section class="feedback-section">
+        <div class="container">
+           
+            
+            <div class="feedback-container">
+                <div class="feedback-info">
+                    <h3><i class="fas fa-info-circle"></i> Why Your Feedback Matters</h3>
+                    <p>Your feedback helps us improve our services and create a better experience for all pet owners. Whether you have suggestions, compliments, or concerns, we want to hear from you!</p>
+                    <div class="session-storage-info" id="sessionStorageInfo" style="display: none;">
+                        <p><i class="fas fa-save"></i> Your form data is being saved automatically. If you accidentally close this tab, your progress will be restored when you return.</p>
+                    </div>
+                </div>
+                
+                <form class="feedback-form" id="feedbackForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" placeholder="Enter your first name" required>
+                            <span class="error-message">Please enter a valid first name (letters only)</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" placeholder="Enter your last name" required>
+                            <span class="error-message">Please enter a valid last name (letters only)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email address" required>
+                        <span class="error-message">Please enter a valid email address</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Feedback Category</label>
+                        <select id="category" required>
+                            <option value="">Select a category</option>
+                            <option value="general">General Feedback</option>
+                            <option value="website">Website Experience</option>
+                            <option value="services">Our Services</option>
+                            <option value="products">Product Quality</option>
+                            <option value="customer-service">Customer Service</option>
+                            <option value="suggestion">Suggestion</option>
+                            <option value="complaint">Complaint</option>
+                        </select>
+                        <span class="error-message">Please select a feedback category</span>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label>Overall Rating</label>
+                        <div class="rating-stars" id="ratingStars">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                        <span class="error-message">Please provide a rating</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" placeholder="Brief description of your feedback" required>
+                        <span class="error-message">Subject must be between 5 and 100 characters</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Feedback</label>
+                        <textarea id="message" placeholder="Please share your detailed feedback here..." required></textarea>
+                        <span class="error-message">Message must be at least 20 characters long</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>How did you hear about us?</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="social-media" name="hear-about" value="social-media">
+                                <label for="social-media">Social Media</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="friend" name="hear-about" value="friend">
+                                <label for="friend">Friend or Family</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="search-engine" name="hear-about" value="search-engine">
+                                <label for="search-engine">Search Engine</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="advertisement" name="hear-about" value="advertisement">
+                                <label for="advertisement">Advertisement</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="other" name="hear-about" value="other">
+                                <label for="other">Other</label>
+                            </div>
+                        </div>
+                        <span class="error-message">Please select at least one option</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="contact-me" name="contact-me">
+                            I would like to be contacted about my feedback
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="submit-button">Submit Feedback</button>
+                    <button type="button" class="clear-button" id="clearForm">Clear Form</button>
+                </form>
+            </div>
+            
+            <div class="testimonials">
+                <div class="testimonials-header">
+                    <h3>What Our Users Say</h3>
+                    <p>Read feedback from other pet owners in our community</p>
+                </div>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"FurEver Care has completely transformed how I manage my pets' health. The centralized records and reminders are invaluable!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson" class="author-avatar">
+                            <div class="author-info">
+                                <h4>Sarah Johnson</h4>
+                                <p>Pet Owner</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"As a veterinarian, I appreciate how FurEver Care helps pet owners stay on top of their pets' care. It makes my job easier!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Dr. Michael Chen" class="author-avatar">
+                            <div class="author-info">
+                                <h4>Dr. Michael Chen</h4>
+                                <p>Veterinarian</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"The adoption process through FurEver Care was seamless. We found our perfect match and the support has been amazing!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emily Rodriguez" class="author-avatar">
+                            <div class="author-info">
+                                <h4>Emily Rodriguez</h4>
+                                <p>Shelter Manager</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">FurEver Care</div>
+            <p class="footer-description">Your trusted companion for all things pet care. We're dedicated to improving the lives of pets and their owners through innovative technology and a caring community.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Services</a>
+                <a href="#">Products</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 FurEver Care. All rights reserved. Made with <i class="fas fa-heart" style="color: var(--secondary);"></i> for pets everywhere.
+            </div>
+        </div>
+    </footer>
+    
+    
+    <div id="notification" class="notification"></div>
+    
+    <script>
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                
+            
+                const icon = mobileMenuBtn.querySelector('i');
+                if (icon.classList.contains('fa-bars')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            
+            const navLinks = mainNav.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mainNav.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+            
+            
+            const ratingStars = document.querySelectorAll('#ratingStars i');
+            let selectedRating = 0;
+            
+            ratingStars.forEach((star, index) => {
+                star.addEventListener('click', function() {
+                    selectedRating = index + 1;
+                    updateStars();
+                    validateRating();
+                    saveFormData(); // Save form data when rating changes
+                });
+                
+                star.addEventListener('mouseenter', function() {
+                    highlightStars(index + 1);
+                });
+            });
+            
+            document.getElementById('ratingStars').addEventListener('mouseleave', function() {
+                updateStars();
+            });
+            
+            function updateStars() {
+                ratingStars.forEach((star, index) => {
+                    if (index < selectedRating) {
+                        star.classList.remove('far');
+                        star.classList.add('fas', 'active');
+                    } else {
+                        star.classList.remove('fas', 'active');
+                        star.classList.add('far');
+                    }
+                });
+            }
+            
+            function highlightStars(rating) {
+                ratingStars.forEach((star, index) => {
+                    if (index < rating) {
+                        star.classList.remove('far');
+                        star.classList.add('fas');
+                    } else {
+                        star.classList.remove('fas');
+                        star.classList.add('far');
+                    }
+                });
+            }
+            
+            
+            const feedbackForm = document.getElementById('feedbackForm');
+            const firstName = document.getElementById('firstName');
+            const lastName = document.getElementById('lastName');
+            const email = document.getElementById('email');
+            const category = document.getElementById('category');
+            const subject = document.getElementById('subject');
+            const message = document.getElementById('message');
+            const hearAboutCheckboxes = document.querySelectorAll('input[name="hear-about"]');
+            const contactMeCheckbox = document.getElementById('contact-me');
+            const clearFormBtn = document.getElementById('clearForm');
+            const notification = document.getElementById('notification');
+            const sessionStorageInfo = document.getElementById('sessionStorageInfo');
+            
+            // Load form data from sessionStorage on page load
+            loadFormData();
+            
+            // Show sessionStorage info if data exists
+            if (sessionStorage.getItem('feedbackFormData')) {
+                sessionStorageInfo.style.display = 'block';
+            }
+            
+            // Save form data on input
+            firstName.addEventListener('input', function() {
+                validateFirstName();
+                saveFormData();
+            });
+            
+            lastName.addEventListener('input', function() {
+                validateLastName();
+                saveFormData();
+            });
+            
+            email.addEventListener('input', function() {
+                validateEmail();
+                saveFormData();
+            });
+            
+            category.addEventListener('change', function() {
+                validateCategory();
+                saveFormData();
+            });
+            
+            subject.addEventListener('input', function() {
+                validateSubject();
+                saveFormData();
+            });
+            
+            message.addEventListener('input', function() {
+                validateMessage();
+                saveFormData();
+            });
+            
+            hearAboutCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    validateHearAbout();
+                    saveFormData();
+                });
+            });
+            
+            contactMeCheckbox.addEventListener('change', saveFormData);
+            
+            // Clear form button
+            clearFormBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to clear all form data? This cannot be undone.')) {
+                    feedbackForm.reset();
+                    selectedRating = 0;
+                    updateStars();
+                    sessionStorage.removeItem('feedbackFormData');
+                    sessionStorageInfo.style.display = 'none';
+                    document.querySelectorAll('.form-group').forEach(group => {
+                        group.classList.remove('success', 'error');
+                    });
+                    showNotification('Form data cleared successfully', 'success');
+                }
+            });
+            
+            // Function to save form data to sessionStorage
+            function saveFormData() {
+                const hearAboutValues = Array.from(hearAboutCheckboxes)
+                    .filter(checkbox => checkbox.checked)
+                    .map(checkbox => checkbox.value);
+                
+                const formData = {
+                    firstName: firstName.value,
+                    lastName: lastName.value,
+                    email: email.value,
+                    category: category.value,
+                    rating: selectedRating,
+                    subject: subject.value,
+                    message: message.value,
+                    hearAbout: hearAboutValues,
+                    contactMe: contactMeCheckbox.checked
+                };
+                
+                sessionStorage.setItem('feedbackFormData', JSON.stringify(formData));
+                sessionStorageInfo.style.display = 'block';
+            }
+            
+            // Function to load form data from sessionStorage
+            function loadFormData() {
+                const savedData = sessionStorage.getItem('feedbackFormData');
+                
+                if (savedData) {
+                    try {
+                        const formData = JSON.parse(savedData);
+                        
+                        firstName.value = formData.firstName || '';
+                        lastName.value = formData.lastName || '';
+                        email.value = formData.email || '';
+                        category.value = formData.category || '';
+                        selectedRating = formData.rating || 0;
+                        updateStars();
+                        subject.value = formData.subject || '';
+                        message.value = formData.message || '';
+                        
+                        if (formData.hearAbout && Array.isArray(formData.hearAbout)) {
+                            hearAboutCheckboxes.forEach(checkbox => {
+                                checkbox.checked = formData.hearAbout.includes(checkbox.value);
+                            });
+                        }
+                        
+                        contactMeCheckbox.checked = formData.contactMe || false;
+                        
+                        showNotification('Your previous form data has been restored', 'info');
+                    } catch (e) {
+                        console.error('Error parsing saved form data:', e);
+                    }
+                }
+            }
+            
+            // Function to clear sessionStorage
+            function clearSessionStorage() {
+                sessionStorage.removeItem('feedbackFormData');
+                sessionStorageInfo.style.display = 'none';
+            }
+            
+            const nameRegex = /^[A-Za-z\s]+$/;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+            function validateFirstName() {
+                const formGroup = firstName.closest('.form-group');
+                if (firstName.value.trim() === '') {
+                    setFieldError(formGroup, 'First name is required');
+                    return false;
+                } else if (!nameRegex.test(firstName.value.trim())) {
+                    setFieldError(formGroup, 'Please enter a valid first name (letters only)');
+                    return false;
+                } else {
+                    setFieldSuccess(formGroup);
+                    return true;
+                }
+            }
+            
+            function validateLastName() {
+                const formGroup = lastName.closest('.form-group');
+                if (lastName.value.trim() === '') {
+                    setFieldError(formGroup, 'Last name is required');
+                    return false;
+                } else if (!nameRegex.test(lastName.value.trim())) {
+                    setFieldError(formGroup, 'Please enter a valid last name (letters only)');
+                    return false;
+                } else {
+                    setFieldSuccess(formGroup);
+                    return true;
+                }
+            }
+            
+            function validateEmail() {
+                const formGroup = email.closest('.form-group');
+                if (email.value.trim() === '') {
+                    setFieldError(formGroup, 'Email is required');
+                    return false;
+                } else if (!emailRegex.test(email.value.trim())) {
+                    setFieldError(formGroup, 'Please enter a valid email address');
+                    return false;
+                } else {
+                    setFieldSuccess(formGroup);
+                    return true;
+                }
+            }
+            
+            function validateCategory() {
+                const formGroup = category.closest('.form-group');
+                if (category.value === '') {
+                    setFieldError(formGroup, 'Please select a feedback category');
+                    return false;
+                } else {
+                    setFieldSuccess(formGroup);
+                    return true;
+                }
+            }
+            
+            function validateRating() {
+                const formGroup = document.querySelector('.rating-group');
+                if (selectedRating === 0) {
+                    setFieldError(formGroup, 'Please provide a rating');
+                    return false;
+                } else {
+                    setFieldSuccess(formGroup);
+                    return true;
+                }
+            }
+            
+            function validateSubject() {
+                const formGroup = subject.closest('.form-group');
+                if (subject.value.trim() === '') {
+                    setFieldError(formGroup, 'Subject is required');
+                    return false;
+                } else if (subject.value.trim().length < 5 || subject.value.trim().length > 100) {
+                    setFieldError(formGroup, 'Subject must be between 5 and 100 characters');
+                    return false;
+                } else {
+                    setFieldSuccess(formGroup);
+                    return true;
+                }
+            }
+            
+            function validateMessage() {
+                const formGroup = message.closest('.form-group');
+                if (message.value.trim() === '') {
+                    setFieldError(formGroup, 'Message is required');
+                    return false;
+                } else if (message.value.trim().length < 20) {
+                    setFieldError(formGroup, 'Message must be at least 20 characters long');
+                    return false;
+                } else {
+                    setFieldSuccess(formGroup);
+                    return true;
+                }
+            }
+            
+            function validateHearAbout() {
+                const formGroup = document.querySelector('.checkbox-group').closest('.form-group');
+                const isChecked = Array.from(hearAboutCheckboxes).some(checkbox => checkbox.checked);
+                
+                if (!isChecked) {
+                    setFieldError(formGroup, 'Please select at least one option');
+                    return false;
+                } else {
+                    setFieldSuccess(formGroup);
+                    return true;
+                }
+            }
+            
+            function setFieldError(formGroup, message) {
+                formGroup.classList.remove('success');
+                formGroup.classList.add('error');
+                const errorMessage = formGroup.querySelector('.error-message');
+                if (errorMessage) {
+                    errorMessage.textContent = message;
+                }
+            }
+            
+            function setFieldSuccess(formGroup) {
+                formGroup.classList.remove('error');
+                formGroup.classList.add('success');
+            }
+            
+        
+            feedbackForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+            
+                const isFirstNameValid = validateFirstName();
+                const isLastNameValid = validateLastName();
+                const isEmailValid = validateEmail();
+                const isCategoryValid = validateCategory();
+                const isRatingValid = validateRating();
+                const isSubjectValid = validateSubject();
+                const isMessageValid = validateMessage();
+                const isHearAboutValid = validateHearAbout();
+                
+                if (isFirstNameValid && isLastNameValid && isEmailValid && isCategoryValid && 
+                    isRatingValid && isSubjectValid && isMessageValid && isHearAboutValid) {
+                    
+                
+                    console.log('Feedback form submitted');
+                    
+                    // Clear sessionStorage on successful submission
+                    clearSessionStorage();
+                    
+                    showNotification('Thank you for your feedback! We appreciate your input and will review it carefully.', 'success');
+                    
+                    
+                    feedbackForm.reset();
+                    selectedRating = 0;
+                    updateStars();
+                    
+                
+                    document.querySelectorAll('.form-group').forEach(group => {
+                        group.classList.remove('success', 'error');
+                    });
+                } else {
+                
+                    showNotification('Please correct the errors in the form before submitting.', 'error');
+                }
+            });
+            
+            function showNotification(message, type) {
+                notification.textContent = message;
+                notification.className = 'notification ' + type;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 5000);
+            }
+        });
+
+        let username = sessionStorage.getItem("furever_name") || "Guest";
+
+document.getElementById("welcomeName").innerText = `👋 Welcome, ${username}`;
+
+let visits = localStorage.getItem("visitCount") || 0;
+visits++;
+localStorage.setItem("visitCount", visits);
+document.getElementById("visitCount").innerText = `Visits: ${visits}`;
+
+function updateClock() {
+  const now = new Date();
+  const formatted = now.toLocaleString();
+  document.getElementById("liveClock").innerText = formatted;
+}
+setInterval(updateClock, 1000);
+updateClock();
+    </script>
+</body>
+</html>

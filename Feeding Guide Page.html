@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feeding Guide - FurEver Care</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8a2be2;
+            --secondary: #ff6b6b;
+            --accent: #4ecdc4;
+            --dark: #121212;
+            --dark-light: #1e1e1e;
+            --text: #f5f5f5;
+            --text-secondary: #b0b0b0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, rgba(18, 18, 18, 0.95), rgba(30, 30, 30, 0.9));
+            padding: 1.2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo svg {
+            height: 40px;
+            width: auto;
+        }
+        
+        .tagline {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: -5px;
+            font-style: italic;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+        
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+            overflow: hidden;
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+        
+        nav a:hover::before {
+            left: 100%;
+            opacity: 1;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: fit-content;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transform: translateX(-50%) scaleX(0);
+            transform-origin: center;
+            transition: transform 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+        
+        nav a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(138, 43, 226, 0.7), 0 0 20px rgba(138, 43, 226, 0.5);
+        }
+        
+        nav a .nav-item-wrapper {
+            position: relative;
+            z-index: 1;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover .nav-item-wrapper {
+            background: rgba(138, 43, 226, 0.1);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.2);
+        }
+        
+        nav a i {
+            margin-right: 8px;
+            transition: all 0.3s ease;
+            transform: translateY(0);
+            display: inline-block;
+            font-size: 1rem;
+        }
+        
+        nav a:hover i {
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Feeding Guide Section */
+        .feeding-guide-section {
+            padding: 10rem 0 5rem;
+            background-color: var(--dark);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .pet-selector {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .pet-option {
+            padding: 1rem 2rem;
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            flex: 1;
+            max-width: 200px;
+        }
+        
+        .pet-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.2);
+            border-color: var(--primary);
+        }
+        
+        .pet-option.active {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.2), rgba(255, 107, 107, 0.2));
+            border-color: var(--primary);
+        }
+        
+        .pet-option i {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .pet-option h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .pet-option p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .feeding-guide-content {
+            display: none;
+        }
+        
+        .feeding-guide-content.active {
+            display: block;
+        }
+        
+        .age-selector {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .age-option {
+            padding: 0.8rem 1.5rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .age-option:hover {
+            background-color: rgba(138, 43, 226, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .age-option.active {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-color: transparent;
+        }
+        
+        .feeding-chart {
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 3rem;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chart-header h3 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .chart-header h3 i {
+            color: var(--accent);
+        }
+        
+        .chart-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .chart-table th,
+        .chart-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .chart-table th {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .chart-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .feeding-tips {
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 3rem;
+        }
+        
+        .feeding-tips h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .feeding-tips h3 i {
+            color: var(--accent);
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .tip-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.1);
+        }
+        
+        .tip-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .tip-card h4 i {
+            color: var(--primary);
+        }
+        
+        .tip-card p {
+            color: var(--text-secondary);
+        }
+        
+        .food-recommendations {
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .food-recommendations h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .food-recommendations h3 i {
+            color: var(--accent);
+        }
+        
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .food-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.1);
+        }
+        
+        .food-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        
+        .food-content {
+            padding: 1.5rem;
+        }
+        
+        .food-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .food-content p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .food-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .food-rating i {
+            color: #ffd700;
+        }
+        
+        .food-rating span {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .food-button {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .food-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-light);
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-description {
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-icons a {
+            color: var(--text);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            width: 80%;
+            margin: 0 auto;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            
+            .logo {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .logo svg {
+                height: 35px;
+            }
+            
+            .tagline {
+                font-size: 0.7rem;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(18, 18, 18, 0.98);
+                backdrop-filter: blur(10px);
+                padding: 1rem 0;
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+                z-index: 999;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            }
+            
+            nav.active {
+                transform: translateY(0);
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .feeding-guide-section {
+                padding: 8rem 0 4rem;
+            }
+            
+            .section-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .pet-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .pet-option {
+                max-width: 100%;
+            }
+            
+            .chart-table {
+                font-size: 0.9rem;
+            }
+            
+            .chart-table th,
+            .chart-table td {
+                padding: 0.8rem 0.5rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .social-icons {
+                gap: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                width: 95%;
+            }
+            
+            .logo svg {
+                height: 30px;
+            }
+            
+            .tagline {
+                font-size: 0.65rem;
+            }
+            
+            .section-header h1 {
+                font-size: 1.9rem;
+            }
+            
+            .age-selector {
+                justify-content: center;
+            }
+            
+            .age-option {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .footer-logo {
+                font-size: 1.6rem;
+            }
+            
+            .footer-description {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <svg viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#8a2be2" />
+                            <stop offset="100%" style="stop-color:#ff6b6b" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Paw print icon -->
+                    <g transform="translate(10, 10)">
+                        <!-- Main pad -->
+                        <ellipse cx="20" cy="25" rx="12" ry="9" fill="url(#logoGradient)" />
+                        <!-- Toe pads -->
+                        <circle cx="10" cy="10" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="20" cy="8" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="30" cy="10" r="4.5" fill="url(#logoGradient)" />
+                        <circle cx="15" cy="20" r="4.5" fill="url(#logoGradient)" />
+                    </g>
+                    <!-- Text -->
+                    <text x="50" y="37" font-family="Montserrat, sans-serif" font-weight="700" font-size="22" fill="url(#logoGradient)">FurEver Care</text>
+                </svg>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html"><div class="nav-item-wrapper"><i class="fas fa-home"></i> Home</div></a></li>
+                    <li><a href="#"><div class="nav-item-wrapper"><i class="fas fa-info-circle"></i> About Us</div></a></li>
+                    <li><a href="#"><div class="nav-item-wrapper"><i class="fas fa-paw"></i> Services</div></a></li>
+                    <li><a href="#"><div class="nav-item-wrapper"><i class="fas fa-shopping-cart"></i> Products</div></a></li>
+                    <li><a href="contact.html"><div class="nav-item-wrapper"><i class="fas fa-phone"></i> Contact</div></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Feeding Guide Section -->
+    <section class="feeding-guide-section">
+        <div class="container">
+            <div class="section-header">
+                <h1>Pet Feeding Guide</h1>
+                <p>Nutrition charts and feeding recommendations to keep your pet healthy and happy</p>
+            </div>
+            
+            <div class="pet-selector">
+                <div class="pet-option active" data-pet="dog">
+                    <i class="fas fa-dog"></i>
+                    <h3>Dogs</h3>
+                    <p>Feeding guidelines for all breeds</p>
+                </div>
+                <div class="pet-option" data-pet="cat">
+                    <i class="fas fa-cat"></i>
+                    <h3>Cats</h3>
+                    <p>Nutrition plans for feline friends</p>
+                </div>
+                <div class="pet-option" data-pet="other">
+                    <i class="fas fa-dove"></i>
+                    <h3>Other Pets</h3>
+                    <p>Guides for rabbits, birds, etc.</p>
+                </div>
+            </div>
+            
+            <!-- Dog Feeding Guide -->
+            <div class="feeding-guide-content active" id="dog">
+                <div class="age-selector">
+                    <div class="age-option active" data-age="puppy">Puppy</div>
+                    <div class="age-option" data-age="adult">Adult</div>
+                    <div class="age-option" data-age="senior">Senior</div>
+                </div>
+                
+                <div class="feeding-chart">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-bar"></i> Feeding Chart</h3>
+                        <span class="chart-subtitle">Recommended daily feeding amounts</span>
+                    </div>
+                    
+                    <table class="chart-table">
+                        <thead>
+                            <tr>
+                                <th>Weight (kg)</th>
+                                <th>Cups per Day</th>
+                                <th>Feeding Frequency</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1 - 5 kg</td>
+                                <td>1/4 - 1/2 cup</td>
+                                <td>3-4 times</td>
+                                <td>Small breed puppies</td>
+                            </tr>
+                            <tr>
+                                <td>5 - 10 kg</td>
+                                <td>1/2 - 1 cup</td>
+                                <td>3 times</td>
+                                <td>Medium breed puppies</td>
+                            </tr>
+                            <tr>
+                                <td>10 - 20 kg</td>
+                                <td>1 - 2 cups</td>
+                                <td>2-3 times</td>
+                                <td>Large breed puppies</td>
+                            </tr>
+                            <tr>
+                                <td>20 - 30 kg</td>
+                                <td>2 - 3 cups</td>
+                                <td>2 times</td>
+                                <td>Large breed adults</td>
+                            </tr>
+                            <tr>
+                                <td>30+ kg</td>
+                                <td>3 - 4+ cups</td>
+                                <td>2 times</td>
+                                <td>Giant breeds</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="feeding-tips">
+                    <h3><i class="fas fa-lightbulb"></i> Feeding Tips</h3>
+                    
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <h4><i class="fas fa-clock"></i> Consistent Schedule</h4>
+                            <p>Feed your dog at the same times each day to establish a routine and aid digestion.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4><i class="fas fa-tint"></i> Fresh Water</h4>
+                            <p>Always provide clean, fresh water. Change it at least twice a day.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4><i class="fas fa-weight"></i> Portion Control</h4>
+                            <p>Use a measuring cup for accurate portions. Avoid free-feeding to prevent obesity.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4><i class="fas fa-bone"></i> Treats in Moderation</h4>
+                            <p>Treats should not exceed 10% of your dog's daily caloric intake.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="food-recommendations">
+                    <h3><i class="fas fa-star"></i> Recommended Foods</h3>
+                    
+                    <div class="food-grid">
+                        <div class="food-card">
+                            <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Premium Dog Food" class="food-image">
+                            <div class="food-content">
+                                <h4>Premium Adult Formula</h4>
+                                <p>High-quality protein source with added vitamins and minerals for optimal health.</p>
+                                <div class="food-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span>4.5 (324 reviews)</span>
+                                </div>
+                                <button class="food-button">View Product</button>
+                            </div>
+                        </div>
+                        <div class="food-card">
+                            <img src="https://images.unsplash.com/photo-1568301694526-7089e6131904?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Grain-Free Dog Food" class="food-image">
+                            <div class="food-content">
+                                <h4>Grain-Free Recipe</h4>
+                                <p>Ideal for dogs with sensitive stomachs or grain allergies. Made with real meat.</p>
+                                <div class="food-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>5.0 (198 reviews)</span>
+                                </div>
+                                <button class="food-button">View Product</button>
+                            </div>
+                        </div>
+                        <div class="food-card">
+                            <img src="https://images.unsplash.com/photo-1590766940554-153a1b3a99a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Senior Dog Food" class="food-image">
+                            <div class="food-content">
+                                <h4>Senior Care Formula</h4>
+                                <p>Specially formulated for aging dogs with joint support and reduced calories.</p>
+                                <div class="food-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span>4.0 (156 reviews)</span>
+                                </div>
+                                <button class="food-button">View Product</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cat Feeding Guide -->
+            <div class="feeding-guide-content" id="cat">
+                <div class="age-selector">
+                    <div class="age-option active" data-age="kitten">Kitten</div>
+                    <div class="age-option" data-age="adult">Adult</div>
+                    <div class="age-option" data-age="senior">Senior</div>
+                </div>
+                
+                <div class="feeding-chart">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-bar"></i> Feeding Chart</h3>
+                        <span class="chart-subtitle">Recommended daily feeding amounts</span>
+                    </div>
+                    
+                    <table class="chart-table">
+                        <thead>
+                            <tr>
+                                <th>Weight (kg)</th>
+                                <th>Cups per Day</th>
+                                <th>Feeding Frequency</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>0.5 - 1 kg</td>
+                                <td>1/4 cup</td>
+                                <td>4-5 times</td>
+                                <td>Young kittens</td>
+                            </tr>
+                            <tr>
+                                <td>1 - 2 kg</td>
+                                <td>1/3 - 1/2 cup</td>
+                                <td>3-4 times</td>
+                                <td>Growing kittens</td>
+                            </tr>
+                            <tr>
+                                <td>2 - 4 kg</td>
+                                <td>1/2 - 2/3 cup</td>
+                                <td>2-3 times</td>
+                                <td>Adult cats</td>
+                            </tr>
+                            <tr>
+                                <td>4 - 6 kg</td>
+                                <td>2/3 - 3/4 cup</td>
+                                <td>2 times</td>
+                                <td>Large adult cats</td>
+                            </tr>
+                            <tr>
+                                <td>6+ kg</td>
+                                <td>3/4 - 1 cup</td>
+                                <td>2 times</td>
+                                <td>Overweight cats may need less</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="feeding-tips">
+                    <h3><i class="fas fa-lightbulb"></i> Feeding Tips</h3>
+                    
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <h4><i class="fas fa-utensils"></i> Wet vs Dry Food</h4>
+                            <p>Cats benefit from a mix of wet and dry food. Wet food helps with hydration.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4><i class="fas fa-fish"></i> Protein Focus</h4>
+                            <p>Cats are obligate carnivores. Ensure their diet is high in animal protein.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4><i class="fas fa-moon"></i> Night Feeding</h4>
+                            <p>Cats are naturally more active at dawn and dusk. Consider feeding during these times.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4><i class="fas fa-eye"></i> Monitor Intake</h4>
+                            <p>Sudden changes in eating habits can indicate health issues. Contact your vet if concerned.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="food-recommendations">
+                    <h3><i class="fas fa-star"></i> Recommended Foods</h3>
+                    
+                    <div class="food-grid">
+                        <div class="food-card">
+                            <img src="https://images.unsplash.com/photo-1615461065820-20a8c972f4c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Premium Cat Food" class="food-image">
+                            <div class="food-content">
+                                <h4>Premium Adult Formula</h4>
+                                <p>Complete and balanced nutrition with high-quality protein for muscle maintenance.</p>
+                                <div class="food-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span>4.5 (412 reviews)</span>
+                                </div>
+                                <button class="food-button">View Product</button>
+                            </div>
+                        </div>
+                        <div class="food-card">
+                            <img src="https://images.unsplash.com/photo-1601758228847-81c1fb1f4e91?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Wet Cat Food" class="food-image">
+                            <div class="food-content">
+                                <h4>Gourmet Wet Food</h4>
+                                <p>Delicious pâté with real meat and fish. Helps increase hydration in cats.</p>
+                                <div class="food-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>5.0 (287 reviews)</span>
+                                </div>
+                                <button class="food-button">View Product</button>
+                            </div>
+                        </div>
+                        <div class="food-card">
+                            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hairball Control Cat Food" class="food-image">
+                            <div class="food-content">
+                                <h4>Hairball Control Formula</h4>
+                                <p>Specially designed to reduce hairball formation with added fiber.</p>
+                                <div class="food-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span>4.0 (203 reviews)</span>
+                                </div>
+                                <button class="food-button">View Product</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Other Pets Feeding Guide -->
+            <div class="feeding-guide-content" id="other">
+                <div class="age-selector">
+                    <div class="age-option active" data-age="rabbit">Rabbit</div>
+                    <div class="age-option" data-age="bird">Bird</div>
+                    <div class="age-option" data-age="hamster">Hamster</div>
+                </div>
+                
+                <div class="feeding-chart">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-bar"></i> Feeding Chart</h3>
+                        <span class="chart-subtitle">Recommended daily feeding amounts</span>
+                    </div>
+                    
+                    <table class="chart-table">
+                        <thead>
+                            <tr>
+                                <th>Pet Type</th>
+                                <th>Daily Food</th>
+                                <th>Feeding Frequency</th>
+                                <th>Key Nutrients</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Rabbit</td>
+                                <td>1 cup pellets + unlimited hay</td>
+                                <td>2 times</td>
+                                <td>Fiber, Vitamin A</td>
+                            </tr>
+                            <tr>
+                                <td>Parakeet</td>
+                                <td>1-2 tablespoons seeds</td>
+                                <td>1-2 times</td>
+                                <td>Vitamins, Minerals</td>
+                            </tr>
+                            <tr>
+                                <td>Hamster</td>
+                                <td>1-2 tablespoons pellets</td>
+                                <td>1 time (evening)</td>
+                                <td>Protein, Fat</td>
+                            </tr>
+                            <tr>
+                                <td>Guinea Pig</td>
+                                <td>1/8 cup pellets + unlimited hay</td>
+                                <td>2 times</td>
+                                <td>Vitamin C, Fiber</td>
+                            </tr>
+                            <tr>
+                                <td>Finch</td>
+                                <td>1-2 teaspoons seeds</td>
+                                <td>1-2 times</td>
+                                <td>Protein, Carbohydrates</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="feeding-tips">
+                    <h3><i class="fas fa-lightbulb"></i> Feeding Tips</h3>
+                    
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <h4><i class="fas fa-seedling"></i> Fresh Vegetables</h4>
+                            <p>Small pets benefit from fresh vegetables. Introduce new foods gradually.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4><i class="fas fa-apple-alt"></i> Limited Fruits</h4>
+                            <p>Fruits are high in sugar. Offer in small amounts as occasional treats.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4><i class="fas fa-ban"></i> Avoid Toxic Foods</h4>
+                            <p>Research which foods are toxic to your specific pet before offering.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4><i class="fas fa-weight-scale"></i> Monitor Weight</h4>
+                            <p>Small pets can gain weight quickly. Regularly check their body condition.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="food-recommendations">
+                    <h3><i class="fas fa-star"></i> Recommended Foods</h3>
+                    
+                    <div class="food-grid">
+                        <div class="food-card">
+                            <img src="https://images.unsplash.com/photo-1605478335118-7b271c94e954?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Rabbit Food" class="food-image">
+                            <div class="food-content">
+                                <h4>Premium Rabbit Pellets</h4>
+                                <p>High-fiber formula with timothy hay and essential vitamins for optimal health.</p>
+                                <div class="food-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span>4.5 (156 reviews)</span>
+                                </div>
+                                <button class="food-button">View Product</button>
+                            </div>
+                        </div>
+                        <div class="food-card">
+                            <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Bird Food" class="food-image">
+                            <div class="food-content">
+                                <h4>Premium Bird Seed Mix</h4>
+                                <p>Nutritionally balanced blend of seeds, grains, and fortified pellets.</p>
+                                <div class="food-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>5.0 (98 reviews)</span>
+                                </div>
+                                <button class="food-button">View Product</button>
+                            </div>
+                        </div>
+                        <div class="food-card">
+                            <img src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hamster Food" class="food-image">
+                            <div class="food-content">
+                                <h4>Hamster & Gerbil Formula</h4>
+                                <p>Complete diet with seeds, grains, and vegetables for small rodents.</p>
+                                <div class="food-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span>4.0 (124 reviews)</span>
+                                </div>
+                                <button class="food-button">View Product</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">FurEver Care</div>
+            <p class="footer-description">Your trusted companion for all things pet care. We're dedicated to improving the lives of pets and their owners through innovative technology and a caring community.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Services</a>
+                <a href="#">Products</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 FurEver Care. All rights reserved. Made with <i class="fas fa-heart" style="color: var(--secondary);"></i> for pets everywhere.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile Menu Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                
+                // Change icon between bars and times
+                const icon = mobileMenuBtn.querySelector('i');
+                if (icon.classList.contains('fa-bars')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Close mobile menu when clicking on a link
+            const navLinks = mainNav.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mainNav.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+            
+            // Pet Selector
+            const petOptions = document.querySelectorAll('.pet-option');
+            const feedingGuideContents = document.querySelectorAll('.feeding-guide-content');
+            
+            petOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const petType = this.getAttribute('data-pet');
+                    
+                    // Remove active class from all options and contents
+                    petOptions.forEach(opt => opt.classList.remove('active'));
+                    feedingGuideContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked option and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(petType).classList.add('active');
+                });
+            });
+            
+            // Age Selector
+            const ageOptions = document.querySelectorAll('.age-option');
+            
+            ageOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const parent = this.closest('.feeding-guide-content');
+                    const siblings = parent.querySelectorAll('.age-option');
+                    
+                    // Remove active class from all siblings
+                    siblings.forEach(sibling => sibling.classList.remove('active'));
+                    
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

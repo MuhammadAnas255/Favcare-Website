@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FurEver Care - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/index.css">
+</head>
+<body>
+
+<header id="header">
+  <div class="container header-content" style="display:flex;justify-content:space-between;align-items:center">
+    <div class="logo">
+      <!-- Your SVG logo -->
+      <svg viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#8a2be2" />
+            <stop offset="100%" style="stop-color:#ff6b6b" />
+          </linearGradient>
+        </defs>
+        <g transform="translate(10,10)">
+          <ellipse cx="20" cy="25" rx="12" ry="9" fill="url(#logoGradient)" />
+          <circle cx="10" cy="10" r="4.5" fill="url(#logoGradient)" />
+          <circle cx="20" cy="8" r="4.5" fill="url(#logoGradient)" />
+          <circle cx="30" cy="10" r="4.5" fill="url(#logoGradient)" />
+          <circle cx="15" cy="20" r="4.5" fill="url(#logoGradient)" />
+        </g>
+        <text x="50" y="37" font-family="Montserrat, sans-serif" font-weight="700" font-size="22" fill="url(#logoGradient)">FurEver Care</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+
+<main >
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Welcome to FurEver Care</h1>
+      <p>Your trusted companion for pet wellness & care.</p>
+
+      <input id="firstName" type="text" placeholder="Enter your name" aria-label="First name">
+
+      <div class="category-title">Select Your Category</div>
+
+      <div class="roles" role="radiogroup" aria-label="Category">
+<label class="role-card pet-owner">
+  <input type="radio" name="role" value="pet-owner" data-link="./About Us Page.html" checked>
+  <span>Pet Owner</span>
+</label>
+
+<label class="role-card veterinarian">
+  <input type="radio" name="role" value="veterinarian" data-link="./Veterinarian Section.html">
+  <span>Veterinarian</span>
+</label>
+
+<label class="role-card shelter">
+  <input type="radio" name="role" value="shelter" data-link="./Animal Shelter Section.html">
+  <span>Shelter</span>
+</label>
+      </div>
+
+      <button id="startBtn">Get Started</button>
+    </div>
+  </section>
+</main>
+
+<script>
+// Header scroll effect
+const header = document.getElementById('header');
+window.addEventListener('scroll', ()=> header.classList.toggle('scrolled', window.scrollY > 50));
+
+// Role selection
+document.querySelectorAll('.role-card').forEach(card => {
+  card.addEventListener('click', ()=>{
+    document.querySelectorAll('.role-card').forEach(c=>c.classList.remove('selected'));
+    card.classList.add('selected');
+    const radio = card.querySelector('input[type="radio"]');
+    if(radio) radio.checked = true;
+  });
+
+  card.addEventListener('keydown', e=>{
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      card.click();
+    }
+  });
+});
+
+// Get Started button
+document.getElementById('startBtn').addEventListener('click', () => {
+  const name = document.getElementById('firstName').value.trim();
+  const selected = document.querySelector('input[name="role"]:checked');
+  if(!name){ alert("Please enter your name"); return; }
+  sessionStorage.setItem("furever_name", name);
+  const link = selected.dataset.link;
+  window.location.href = link;
+});
+
+
+</script>
+</body>
+</html>
